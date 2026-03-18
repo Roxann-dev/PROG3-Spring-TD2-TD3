@@ -1,5 +1,7 @@
 package springtd2.td2springprog3.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import springtd2.td2springprog3.model.Student;
 
@@ -13,25 +15,59 @@ public class StudentController {
     private final List<Student> students = new ArrayList<>();
 
     @GetMapping("/welcome")
-    public String welcome(@RequestParam String name) {
-        return "Welcome " + name;
+    public ResponseEntity<String> welcome(@RequestParam(required = false) String name) {
+        if (name == null || name.isBlank()) {
+            return ResponseEntity
+                    .status(HttpStatus.BAD_REQUEST)
+                    .body("Paramètre 'name' manquant ou vide");
+        }
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body("Welcome " + name);
     }
 
     @PostMapping("/students")
-    public List<String> addStudents(@RequestBody List<Student> newStudents) {
-        students.addAll(newStudents);
-        return students.stream()
-                .map(s -> s.getFirstName() + " " + s.getLastName())
-                .collect(Collectors.toList());
+    public ResponseEntity<List<Student>> addStudents(@RequestBody List<Student> newStudents) {
+        try {
+            students.addAll(newStudents);
+            return ResponseEntity
+                    .status(HttpStatus.CREATED)
+                    .body(students);
+        } catch (Exception e) {
+            return ResponseEntity
+                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .build();
+        }
     }
 
     @GetMapping("/students")
-    public String getStudents(@RequestHeader("Accept") String acceptHeader) {
-        if ("text/plain".equals(acceptHeader)) {
-            return students.stream()
-                    .map(s -> s.getFirstName() + " " + s.getLastName())
-                    .collect(Collectors.joining(", "));
+    public ResponseEntity<?> getStudents(
+            @RequestHeader(value = "Accept", required = false) String acceptHeader) {
+        try {
+            if (acceptHeader == null || acceptHeader.isBlank()) {
+                return ResponseEntity
+                        .status(HttpStatus.BAD_REQUEST)
+                        .body("En-tête 'Accept' manquant");
+            }
+
+            if (!acceptHeader.equals("text/plain") && !acceptHeader.equals("application/json")) {
+                return ResponseEntity
+                        .status(HttpStatus.NOT_IMPLEMENTED)
+                        .body("Format non supporté");
+            }
+
+            return ResponseEntity
+                    .status(HttpStatus.OK)
+                    .body(students);
+
+        } catch (Exception e) {
+            return ResponseEntity
+                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .build();
         }
-        return "Format non supporté";
+    }
+
+    List<Student> getStudents_internal() {
+        return students;
     }
 }

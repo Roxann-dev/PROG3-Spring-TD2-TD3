@@ -1,0 +1,83 @@
+### ─────────────────────────────────────
+### A) GET /welcome
+### ─────────────────────────────────────
+
+### 200 OK - cas normal
+GET http://localhost:8080/welcome?name=John
+
+###
+
+### 400 Bad Request - name manquant
+GET http://localhost:8080/welcome
+
+###
+
+### 400 Bad Request - name vide
+GET http://localhost:8080/welcome?name=
+
+
+### ─────────────────────────────────────
+### B) POST /students
+### ─────────────────────────────────────
+
+### 201 Created - ajout réussi, retourne les objets Student complets
+POST http://localhost:8080/students
+Content-Type: application/json
+
+[
+  {
+    "reference": "STU001",
+    "firstName": "Alice",
+    "lastName": "Dupont",
+    "age": 20
+  }
+]
+
+###
+
+### 201 Created - deuxième ajout, liste cumulée
+POST http://localhost:8080/students
+Content-Type: application/json
+
+[
+  {
+    "reference": "STU002",
+    "firstName": "Bob",
+    "lastName": "Martin",
+    "age": 22
+  }
+]
+
+###
+
+### 500 - corps invalide (pas un tableau JSON)
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{ "reference": "STU003" }
+
+
+### ─────────────────────────────────────
+### C) GET /students
+### ─────────────────────────────────────
+
+### 200 OK - Accept: text/plain
+GET http://localhost:8080/students
+Accept: text/plain
+
+###
+
+### 200 OK - Accept: application/json
+GET http://localhost:8080/students
+Accept: application/json
+
+###
+
+### 501 Not Implemented - format non supporté
+GET http://localhost:8080/students
+Accept: text/html
+
+###
+
+### 400 Bad Request - sans entête Accept
+GET http://localhost:8080/students

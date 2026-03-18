@@ -1,0 +1,75 @@
+### ─────────────────────────────────────
+### A) GET /welcome
+### ─────────────────────────────────────
+
+### Cas normal - avec un nom
+GET http://localhost:8080/welcome?name=John
+
+###
+
+### Avec un autre nom
+GET http://localhost:8080/welcome?name=Alice
+
+###
+
+### Sans paramètre name → doit retourner 400
+GET http://localhost:8080/welcome
+
+
+### ─────────────────────────────────────
+### B) POST /students
+### ─────────────────────────────────────
+
+### Ajouter un seul étudiant
+POST http://localhost:8080/students
+Content-Type: application/json
+
+[
+  {
+    "reference": "STU001",
+    "firstName": "Alice",
+    "lastName": "Dupont",
+    "age": 20
+  }
+]
+
+###
+
+### Ajouter plusieurs étudiants en une seule requête
+POST http://localhost:8080/students
+Content-Type: application/json
+
+[
+  {
+    "reference": "STU002",
+    "firstName": "Bob",
+    "lastName": "Martin",
+    "age": 22
+  },
+  {
+    "reference": "STU003",
+    "firstName": "Claire",
+    "lastName": "Bernard",
+    "age": 21
+  }
+]
+
+
+### ─────────────────────────────────────
+### C) GET /students
+### ─────────────────────────────────────
+
+### Avec Accept: text/plain → doit retourner les noms
+GET http://localhost:8080/students
+Accept: text/plain
+
+###
+
+### Avec Accept: application/json → doit retourner "Format non supporté"
+GET http://localhost:8080/students
+Accept: application/json
+
+###
+
+### Sans entête Accept → doit retourner "Format non supporté"
+GET http://localhost:8080/students

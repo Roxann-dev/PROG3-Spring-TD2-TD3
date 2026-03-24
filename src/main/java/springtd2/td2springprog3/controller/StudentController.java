@@ -50,24 +50,27 @@ public class StudentController {
                         .body("En-tête 'Accept' manquant");
             }
 
-            if (!acceptHeader.equals("text/plain") && !acceptHeader.equals("application/json")) {
+            if (acceptHeader.equals("text/plain")) {
+                String student = students.stream().map(Student::toString).collect(Collectors.joining(", "));
                 return ResponseEntity
-                        .status(HttpStatus.NOT_IMPLEMENTED)
-                        .body("Format non supporté");
+                        .status(HttpStatus.OK)
+                        .body(student);
+            }
+
+            if (acceptHeader.equals("application/json")) {
+                return ResponseEntity
+                        .status(HttpStatus.OK)
+                        .body(students);
             }
 
             return ResponseEntity
-                    .status(HttpStatus.OK)
-                    .body(students);
+                    .status(HttpStatus.NOT_IMPLEMENTED)
+                    .body("Format non supporté");
 
         } catch (Exception e) {
             return ResponseEntity
                     .status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .build();
         }
-    }
-
-    List<Student> getStudents_internal() {
-        return students;
     }
 }

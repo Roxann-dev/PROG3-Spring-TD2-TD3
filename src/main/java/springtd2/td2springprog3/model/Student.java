@@ -15,6 +15,11 @@ public class Student {
         this.age = age;
     }
 
+    @Override
+    public String toString() {
+        return firstName + " " + lastName;
+    }
+
     public String getReference() {
         return reference;
     }

@@ -1,0 +1,39 @@
+### Welcome sans paramètre
+GET http://localhost:8080/welcome
+
+###
+
+### Welcome avec paramètre
+GET http://localhost:8080/welcome?name=Alice
+
+###
+
+### Ajouter des étudiants
+POST http://localhost:8080/students
+Content-Type: application/json
+
+[
+  {
+    "reference": "STU001",
+    "firstName": "Alice",
+    "lastName": "Dupont",
+    "age": 20
+  }
+]
+
+###
+
+### GET students en JSON
+GET http://localhost:8080/students
+Accept: application/json
+
+###
+
+### GET students en text/plain
+GET http://localhost:8080/students
+Accept: text/plain
+
+###
+
+### GET students sans Accept
+GET http://localhost:8080/students

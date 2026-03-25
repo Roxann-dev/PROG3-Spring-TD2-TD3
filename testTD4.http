@@ -22,6 +22,20 @@ Content-Type: application/json
 ]
 
 ###
+### Ajouter des étudiants non valides
+POST http://localhost:8080/students
+Content-Type: application/json
+
+[
+  {
+    "reference": "STD002",
+    "firstName": "Ubert",
+    "lastName": "",
+    "age": 20
+  }
+]
+
+###
 
 ### GET students en JSON
 GET http://localhost:8080/students
@@ -35,5 +49,12 @@ Accept: text/plain
 
 ###
 
+### GET students avec Accept vide
+GET http://localhost:8080/students
+Accept:
+
+###
+
 ### GET students sans Accept
 GET http://localhost:8080/students
+
